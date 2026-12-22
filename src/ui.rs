@@ -105,13 +105,13 @@ pub fn run() -> Result<(), slint::PlatformError> {
                 hint_handle.fetch_add(1, Ordering::Relaxed);
                 window.set_hint_pending(false);
 
-                for i in 0..5 {
+                for (i, state) in res.states.iter().enumerate() {
                     let index = level * 5 + i;
                     let Some(mut new_state) = char_items_handler.row_data(index) else {
                         return;
                     };
                     new_state.trial = false;
-                    match res.states[i] {
+                    match state {
                         GuessState::Wrong => {
                             new_state.correct = false;
                             new_state.misplaced = false;
